@@ -53,7 +53,21 @@ const storagePresets = [
   '{{y}}/{{y}}-{{MM}}/{{assetId}}',
   '{{y}}/{{y}}-{{WW}}/{{assetId}}',
   '{{album}}/{{filename}}',
+  '{{#if (eq album "misc")}}misc{{else}}{{y}}/{{MM}}{{/if}}/{{filename}}',
+  '{{#if (in album "random" "name")}}misc{{else}}{{y}}/{{MM}}{{/if}}/{{filename}}',
 ];
+
+// Boolean helper: {{#if (eq a b)}}...
+handlebar.registerHelper('eq', (a: unknown, b: unknown) => a === b);
+
+// Boolean helper with a variable-sized list:
+// {{#if (in album "A" "B" "C")}}...
+handlebar.registerHelper('in', (...args: unknown[]) => {
+  const value = args[0];
+  const options = args[args.length - 1] as any; // Handlebars options (unused)
+  const candidates = args.slice(1, -1); // everything between value and options
+  return candidates.some((c) => String(c) === String(value));
+});
 
 export interface MoveAssetMetadata {
   storageLabel: string | null;

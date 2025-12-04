@@ -84,6 +84,8 @@ describe(StorageTemplateService.name, () => {
           '{{y}}/{{y}}-{{MM}}/{{assetId}}',
           '{{y}}/{{y}}-{{WW}}/{{assetId}}',
           '{{album}}/{{filename}}',
+          '{{#if (eq album "misc")}}misc{{else}}{{y}}/{{MM}}{{/if}}/{{filename}}',
+          '{{#if (in album "random" "name")}}misc{{else}}{{y}}/{{MM}}{{/if}}/{{filename}}',
         ],
         secondOptions: ['s', 'ss', 'SSS'],
         weekOptions: ['W', 'WW'],

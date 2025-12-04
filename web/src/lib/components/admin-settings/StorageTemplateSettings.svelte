@@ -26,6 +26,16 @@
     saveOnClose?: boolean;
   };
 
+  // Register the same helpers used on the server
+  handlebar.registerHelper('eq', (a: unknown, b: unknown) => a === b);
+
+  handlebar.registerHelper('in', (...args: unknown[]) => {
+    const value = args[0];
+    const options = args[args.length - 1]; // Handlebars options object (unused here)
+    const candidates = args.slice(1, -1);  // everything between value and options
+    return candidates.some((c) => String(c) === String(value));
+  });
+
   const { minified = false, duration = 500, saveOnClose = false }: Props = $props();
 
   const disabled = $derived(featureFlagsManager.value.configFile);
